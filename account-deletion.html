@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none';">
+  <title>Account Deletion — VØIDEX Algorithm Lab</title>
+  <meta name="description" content="How to permanently delete your VØIDEX Connect account and uninstall local data from VØIDEX Algorithm Lab.">
+  <link rel="icon" href="voidex.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to main content</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <img src="voidex.svg" alt="">
+        <span>VØIDEX<small>Beyond the known.</small></span>
+      </a>
+      <nav aria-label="Legal navigation">
+        <a href="index.html">Overview</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="guidelines.html">Guidelines</a>
+        <a href="support.html">Support</a>
+        <a href="account-deletion.html" aria-current="page">Account Deletion</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <h1>Account Deletion &amp; Data Removal</h1>
+    <div class="meta">
+      <div><strong>Product</strong><span>VØIDEX Algorithm Lab (<code>9NFV184P8SGP</code>)</span></div>
+      <div><strong>Effective Date</strong><span>December 25, 2026</span></div>
+      <div><strong>Deletion Requests</strong><span><a href="mailto:voidex.dev@proton.me">voidex.dev@proton.me</a></span></div>
+    </div>
+
+    <section>
+      <h2>1. Delete Your Connect Account In-App (Recommended)</h2>
+      <ol>
+        <li>Open <strong>VØIDEX Algorithm Lab → Connect</strong> and connect to the host where your account exists (Cloud, paired LAN, or Local Workspace).</li>
+        <li>Sign in to the account you want to delete.</li>
+        <li>Open <strong>Settings</strong> (gear icon or profile button).</li>
+        <li>Expand <strong>Account deletion</strong> and click <strong>Delete my account</strong>.</li>
+        <li>Registered accounts enter their password; guest accounts click <strong>Confirm delete</strong>.</li>
+      </ol>
+      <p><strong>Removed immediately:</strong> account profile, username, salted credential hash, active sessions, moderator roles, suspensions, block-list entries, room memberships, empty private rooms you owned, and 1-on-1 DM rooms.</p>
+      <p><strong>Shared room content &amp; moderation retention:</strong> On hosts running VØIDEX Connect 2.1.0 (including the deployed VØIDEX Cloud host, Store Local Workspace, and bundled LAN hosts), surviving messages and replies in shared public and private rooms have your display name replaced with <strong>Deleted user</strong> and your ID replaced with a one-way hashed placeholder (<code>deleted:&lt;prefix&gt;</code>), your reactions are removed, and your ID is removed from daily activity counts. Resolved moderation reports are anonymized the same way when no open report references your account. If your account is linked to an <strong>open</strong> abuse report, report evidence may be retained until moderation review is resolved to prevent evasion and protect users.</p>
+      <p><strong>Optional installation report:</strong> If you previously opted into installation reporting, disable it under <em>Connect → Settings → Feedback &amp; privacy → Delete installation report</em> to delete its hashed entry immediately.</p>
+    </section>
+
+    <section>
+      <h2>2. Request Deletion After Uninstalling (Cloud Host)</h2>
+      <p>If you uninstalled the app and can no longer sign in to the VØIDEX-operated Cloud host:</p>
+      <ul>
+        <li>Email <a href="mailto:voidex.dev@proton.me">voidex.dev@proton.me</a> with subject line <code>Account Deletion Request — VØIDEX Algorithm Lab</code>.</li>
+        <li>Include your <strong>username</strong>, whether it was a <strong>guest</strong> or <strong>registered</strong> account, and reasonable verification details confirming ownership. <strong>Never send your password.</strong></li>
+        <li>For accounts created on a <strong>classroom/third-party LAN server</strong> or another PC's <strong>Local Workspace</strong>, contact that host's administrator directly — VØIDEX cannot access independent local or LAN databases.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. Uninstalling &amp; Removing Local Device Data</h2>
+      <p>Right-click <strong>VØIDEX Algorithm Lab</strong> in the Windows Start menu (or go to <em>Settings → Apps → Installed apps</em>) and choose <strong>Uninstall</strong>. Windows removes the Microsoft Store app binaries and its isolated <code>LocalState</code> folder (<code>%LOCALAPPDATA%\Packages\VIDEX.VIDEXAlgorithmLab_tmhg3b5yp8k7j\LocalState\</code>). Data belonging to the standalone GitHub edition is untouched.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>VØIDEX</strong> · Beyond the known.</p>
+    <p><a href="index.html">Legal Hub</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="guidelines.html">Guidelines</a> · <a href="support.html">Support</a> · <a href="account-deletion.html">Account Deletion</a></p>
+    <p>© 2026 VØIDEX. All rights reserved.</p>
+  </footer>
+</body>
+</html>

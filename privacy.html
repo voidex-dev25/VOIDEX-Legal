@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none';">
+  <title>Privacy Policy — VØIDEX Algorithm Lab</title>
+  <meta name="description" content="Privacy Policy describing local storage, optional Connect cloud/LAN hosting, WebRTC media, YouTube embeds, retention, and account deletion.">
+  <link rel="icon" href="voidex.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to main content</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <img src="voidex.svg" alt="">
+        <span>VØIDEX<small>Beyond the known.</small></span>
+      </a>
+      <nav aria-label="Legal navigation">
+        <a href="index.html">Overview</a>
+        <a href="privacy.html" aria-current="page">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="guidelines.html">Guidelines</a>
+        <a href="support.html">Support</a>
+        <a href="account-deletion.html">Account Deletion</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <h1>Privacy Policy</h1>
+    <div class="meta">
+      <div><strong>Publisher / Developer</strong><span>VØIDEX</span></div>
+      <div><strong>Product</strong><span>VØIDEX Algorithm Lab (<code>9NFV184P8SGP</code>)</span></div>
+      <div><strong>Effective Date</strong><span>December 25, 2026</span></div>
+      <div><strong>Privacy Contact</strong><span><a href="mailto:voidex.dev@proton.me">voidex.dev@proton.me</a></span></div>
+    </div>
+
+    <section>
+      <h2>1. Overview</h2>
+      <p>VØIDEX Algorithm Lab is an offline-first desktop application for learning Data Structures and Algorithms (DSA) and Design and Analysis of Algorithms (DAA). You can use all algorithm visualizations, learning modes, and C11 examples completely offline without creating an account.</p>
+      <p>Optional online and local-network collaboration features are available inside <strong>Connect</strong>. We do <strong>not</strong> include advertising SDKs, analytics SDKs, or behavioral telemetry trackers.</p>
+    </section>
+
+    <section>
+      <h2>2. Data Stored Locally on Your Device</h2>
+      <p>The Microsoft Store edition stores its data in its dedicated Windows package <code>LocalState</code> folder (<code>%LOCALAPPDATA%\Packages\VIDEX.VIDEXAlgorithmLab_tmhg3b5yp8k7j\LocalState\</code>), isolated from the standalone GitHub edition.</p>
+      <ul>
+        <li><strong>Learning progress &amp; preferences:</strong> Visited and completed simulation IDs, visualization mode (2D/3D), playback speed, and reduced-motion preference inside WebView2 <code>localStorage</code>.</li>
+        <li><strong>Connect preferences:</strong> Selected network mode (Smart Connect, LAN Only, Cloud Only, Local Only), pinned host fingerprint, saved room/display name hints, and your optional installation-reporting key if enabled.</li>
+        <li><strong>Guest credential vault:</strong> When you sign in as a Connect guest, a randomly generated key is encrypted using Web Crypto (<code>AES-GCM</code> with a non-exportable key in WebView2 <code>IndexedDB</code>).</li>
+        <li><strong>Local Workspace data:</strong> If you open the built-in Local Workspace, its room database (<code>local-workspace\connect-v1.json</code>) stays strictly on your PC over loopback <code>127.0.0.1:43129</code>.</li>
+        <li><strong>Paired LAN host identity:</strong> If you start the integrated LAN host, its self-signed TLS certificate and private key are protected with Windows DPAPI (<code>paired-lan\host.dpapi</code>) for your Windows user account.</li>
+      </ul>
+      <p>Uninstalling the Microsoft Store edition removes the package <code>LocalState</code> directory under standard Windows MSIX behavior. The Store edition never automatically reads, modifies, or deletes data from the standalone GitHub edition.</p>
+    </section>
+
+    <section>
+      <h2>3. Data Processed by Optional Connect Hosts</h2>
+      <p>When you choose to open <strong>Connect</strong> and connect to the default <strong>Cloud</strong> host (<code>wss://voidex-connect-backend-production.up.railway.app</code>, hosted on Railway) or a <strong>paired LAN</strong> host, that host processes only the data needed to run accounts, rooms, chat, moderation, and call signaling:</p>
+      <ul>
+        <li><strong>Account credentials:</strong> Chosen username, guest/registered status, and password or guest key stored as a salted <strong>PBKDF2-HMAC-SHA256</strong> hash (plaintext passwords are never stored).</li>
+        <li><strong>Messages &amp; room records:</strong> Text messages, code snippets, replies, emoji reactions, shared Lab inputs, room memberships, block lists, and moderation roles/status.</li>
+        <li><strong>Reports &amp; feedback:</strong> Abuse reports, bug reports, and feedback transmit your account ID, category, severity, target user/room ID, timestamp, and description text. Do not include passwords or sensitive personal information in reports.</li>
+        <li><strong>Network &amp; transport metadata:</strong> Standard network metadata (such as IP address, TLS handshake metadata, and connection timestamps) is processed by Railway (for the default Cloud host) and operating system network stacks to deliver connections and rate-limit abuse.</li>
+        <li><strong>Optional installation reporting (off by default):</strong> Only if you explicitly enable <em>Allow installation reporting</em> in <em>Connect → Settings → Feedback &amp; privacy</em>, the client sends a random 16-byte installation key (stored server-side only as a SHA-256 hash) and the app version (or <code>"Web"</code>). Disabling it deletes that hashed entry immediately.</li>
+      </ul>
+      <div class="callout warn">
+        <strong>No end-to-end encryption for chat:</strong> Connect messages are encrypted in transit with TLS/WSS, but they are <strong>not end-to-end encrypted</strong>. Messages are stored in readable form on the selected host so room history and safety moderation can function. The administrator of the host you join can access data stored on that host.
+      </div>
+    </section>
+
+    <section>
+      <h2>4. Voice, Video, Screen Sharing &amp; Third-Party Services</h2>
+      <table>
+        <thead><tr><th>Service / Feature</th><th>Data Shared &amp; Terms</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Peer-to-Peer WebRTC Media</strong></td>
+            <td>In mesh calls, audio, video, and screen shares travel directly between call participants (or through a host-configured STUN/TURN relay if enabled). <strong>Direct P2P calls expose participants' IP addresses to other participants in the same call.</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Railway (Cloud Host)</strong></td>
+            <td>Hosts the default Connect Cloud backend (<code>up.railway.app</code>) with HTTPS/WSS transport encryption and persistent server storage.</td>
+          </tr>
+          <tr>
+            <td><strong>YouTube Watch Party</strong></td>
+            <td>Loads an embedded player from <code>https://www.youtube-nocookie.com/embed/...</code> <strong>only</strong> when you click <em>Join playback</em>. Requests go directly to Google/YouTube under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>.</td>
+          </tr>
+          <tr>
+            <td><strong>Microsoft Store &amp; Windows</strong></td>
+            <td>Distribution, licensing, updates, and OS-level diagnostics for the Store edition are governed by the <a href="https://privacy.microsoft.com/privacystatement">Microsoft Privacy Statement</a>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>5. Data Retention &amp; Automatic Cleanup</h2>
+      <ul>
+        <li><strong>Room history:</strong> Each room keeps up to the latest <strong>80 messages</strong> by default (host-configurable between 20 and 200). Older messages roll off automatically as new messages arrive.</li>
+        <li><strong>Inactive guests:</strong> Offline guest accounts are automatically pruned after the host inactivity TTL (default <strong>7 days / 168 hours</strong>), unless tied to active bans, suspensions, or open moderation reports.</li>
+        <li><strong>Reports &amp; audit logs:</strong> Abuse/bug/feedback reports (capped at <strong>300</strong> entries) and host audit logs (capped at <strong>500</strong> entries) are retained as needed for safety, abuse prevention, and operational troubleshooting.</li>
+        <li><strong>Local Workspace &amp; LAN hosts:</strong> Retained on the device hosting that server until deleted by its operator or removed on uninstall (for the Store package <code>LocalState</code>).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>6. Account Deletion &amp; Anonymization</h2>
+      <p>You can permanently delete your Connect account directly in the app under <em>Connect → Settings → Account deletion → Delete my account</em>. Full instructions and post-uninstall request procedures are published on the <a href="account-deletion.html">Account Deletion page</a>.</p>
+      <ul>
+        <li>Your account profile, username, salted credential hash, active sessions, block-list entries, room memberships, empty private rooms, and 1-on-1 DM rooms are deleted immediately. Occupied private rooms transfer ownership to another member.</li>
+        <li>On hosts running VØIDEX Connect 2.1.0 (including the deployed VØIDEX Cloud host, Store Local Workspace, and bundled LAN hosts), surviving messages and replies in shared public and private rooms have your display name replaced with <strong>Deleted user</strong> and your ID replaced with a one-way hashed placeholder (<code>deleted:&lt;prefix&gt;</code>), your reactions are removed, and your ID is removed from daily activity counts. Resolved moderation reports are anonymized the same way when no open report references your account.</li>
+        <li><strong>Retained moderation evidence:</strong> If an account is referenced by an <strong>open</strong> abuse report, report evidence and linked moderation records may be retained until moderation review is resolved to prevent evasion and protect users.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>7. Children's Privacy</h2>
+      <p>Offline simulations contain no ads, trackers, or user accounts. Connect provides optional user-to-user chat, voice/video, screen sharing, and YouTube embeds; users should follow applicable age-rating guidance and parental controls. Parents or guardians who believe a child submitted personal data on the VØIDEX-operated Cloud host may email <a href="mailto:voidex.dev@proton.me">voidex.dev@proton.me</a> to request review and removal.</p>
+    </section>
+
+    <section>
+      <h2>8. Security &amp; Limitations</h2>
+      <p>VØIDEX uses HTTPS/WSS for Cloud connections, pinned SHA-256 self-signed TLS certificates for paired LAN hosts, salted PBKDF2-HMAC-SHA256 for password storage, Windows DPAPI for local LAN host keys, non-exportable Web Crypto AES-GCM keys for guest vaults, and strict Content Security Policy rules inside WebView2. No networked system can guarantee absolute security; use unique passwords and avoid sharing sensitive personal details in chat rooms.</p>
+    </section>
+
+    <section>
+      <h2>9. Your Privacy Rights &amp; Updates</h2>
+      <p>Depending on your region, you may have rights to access, correct, or delete personal data associated with your account on the VØIDEX-operated Cloud host. Contact <a href="mailto:voidex.dev@proton.me">voidex.dev@proton.me</a> for assistance. We may update this Privacy Policy to reflect app changes or legal requirements; updates will be posted here with a revised effective date.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>VØIDEX</strong> · Beyond the known.</p>
+    <p><a href="index.html">Legal Hub</a> · <a href="terms.html">Terms</a> · <a href="guidelines.html">Guidelines</a> · <a href="support.html">Support</a> · <a href="account-deletion.html">Account Deletion</a></p>
+    <p>© 2026 VØIDEX. All rights reserved.</p>
+  </footer>
+</body>
+</html>
